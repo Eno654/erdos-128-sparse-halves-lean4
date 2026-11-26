@@ -1,6 +1,9 @@
 # Erdős Problem #128 — Improved Unconditional Sparse Halves Bound (`261/10000 = 0.0261`) in Lean 4
 
 [![CI](https://github.com/Eno654/erdos-128-sparse-halves-lean4/actions/workflows/ci.yml/badge.svg)](https://github.com/Eno654/erdos-128-sparse-halves-lean4/actions/workflows/ci.yml)
+[![Palomar Registry](https://img.shields.io/badge/Palomar-PALOMAR--2026--11--26--000048-2563eb)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-26-000048&version=1)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24562779.svg)](https://doi.org/10.5281/zenodo.24562779)
+[![ORCID](https://img.shields.io/badge/ORCID-0009--0005--7733--7079-A6CE39)](https://orcid.org/0009-0005-7733-7079)
 
 Standalone, **zero-dependency** (no Mathlib required), **zero-`sorry`**, **zero-`native_decide`**, **zero-custom-axiom** Lean 4 (`v4.36.0`) formal proof of a new unconditional upper bound for [Erdős Problem #128](https://www.erdosproblems.com/128) (the *Sparse Halves Conjecture* for triangle-free graphs):
 
@@ -9,6 +12,11 @@ Standalone, **zero-dependency** (no Mathlib required), **zero-`sorry`**, **zero-
 > undirected edges.
 
 This strictly improves Alexander Razborov's unconditional upper bound of $\frac{27}{1024}\,n^2 \approx 0.0263671875\,n^2$ (*"More about sparse halves in triangle-free graphs"*, `arXiv:2104.09406`, Sbornik: Mathematics 213, 2022) — and achieves this sharper bound at **order $N = 7$** (only 107 non-isomorphic triangle-free graphs and **18 exact integer Cauchy–Schwarz squares**, rather than order $N = 8$ with 410 graphs) via a new family of symmetric non-edge union inequalities verified end-to-end inside the Lean 4 kernel.
+
+**Registered & Archived:**
+- **Palomar Registry:** [`PALOMAR-2026-11-26-000048 v1`](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-26-000048&version=1) (triple-kernel verified by `Lean 4`, `NanoDa`, and `con-ron`)
+- **Zenodo Archive (Lean 4 proof + companion order-$8$ exact rational certificate):** DOI [`10.5281/zenodo.24562779`](https://doi.org/10.5281/zenodo.24562779) (Concept DOI [`10.5281/zenodo.24562778`](https://doi.org/10.5281/zenodo.24562778))
+  - The companion Zenodo archive (`erdos-128-n8-exact-cert-16-625.zip`) further extends the same symmetric non-edge union family to order $N = 8$ (410 graphs, 9 Cauchy–Schwarz blocks, 529 rank-1 integer squares), proving **$|E(G[S])| \le \frac{16}{625}\,n^2 = 0.0256\,n^2 < \frac{1}{39}\,n^2$** in pure exact Python `fractions.Fraction` arithmetic (eliminating $12.05\%$ of the remaining gap from $\frac{27}{1024}$ to Erdős's conjectured $\frac{1}{50}$).
 
 Author: **Cristian George Anuta** ([ORCID 0009-0005-7733-7079](https://orcid.org/0009-0005-7733-7079))
 
