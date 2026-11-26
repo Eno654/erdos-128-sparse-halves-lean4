@@ -19,7 +19,7 @@ This strictly improves Alexander Razborov's unconditional upper bound of $\frac{
   - The companion Zenodo archive (`erdos-128-n8-exact-cert-16-625.zip`) further extends the same symmetric non-edge union family to order $N = 8$ (410 graphs, 9 Cauchy–Schwarz blocks, 529 rank-1 integer squares), proving **$|E(G[S])| \le \frac{16}{625}\,n^2 = 0.0256\,n^2 < \frac{1}{39}\,n^2$** in pure exact Python `fractions.Fraction` arithmetic (eliminating $12.05\%$ of the remaining gap from $\frac{27}{1024}$ to Erdős's conjectured $\frac{1}{50}$).
 
 Author: **Cristian George Anuta** ([ORCID 0009-0005-7733-7079](https://orcid.org/0009-0005-7733-7079))  
-*Developed in collaboration with **Gemini 4 Neon** and [**OXYO.si**](https://oxyo.si) (an AI system developed by the author since March 22, 2026).*
+*Developed using **Gemini 4 Neon** together with [**OXYO.si**](https://oxyo.si), an independent neuro-symbolic reasoning system developed by the author since March 22, 2026.*
 
 This repository follows the [Palomar Registry](https://palomar-registry.org/) layout (`Challenge.lean`, `Solution.lean`, `comparator.json`, `formalization.yaml`) for independent multi-kernel verification (`Lean 4`, `NanoDa`, `con-ron`).
 
