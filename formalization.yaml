@@ -32,7 +32,7 @@ sources:
       - "Cristian George Anuta"
     id: "https://github.com/Eno654/erdos-128-sparse-halves-lean4"
     type: "original-proof"
-    relationship: "formalizes"
+    relationship: "other"
     note: >-
       Original proof first presented by this formalization: establishes the
       unconditional bound |E(G[S])| <= (261/10000) * n^2 = 0.0261 * n^2 for every
