@@ -1,0 +1,144 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problem #128: Improved Unconditional Sparse Halves Bound (261/10000)"
+  description: >-
+    Standalone, zero-dependency Lean 4 formalization of a new unconditional upper bound
+    for Erdős Problem #128 (the Sparse Halves Conjecture for triangle-free graphs):
+    every finite simple triangle-free graph G on n vertices contains an induced subgraph
+    on floor(n / 2) vertices spanning at most (261 / 10000) * n^2 = 0.0261 * n^2
+    undirected edges, strictly improving Alexander Razborov's unconditional upper bound
+    of (27 / 1024) * n^2 ≈ 0.0263671875 * n^2 (Sbornik: Mathematics, 2022).
+    The proof combines a pure-integer concavity rounding theorem, a family of symmetric
+    fractional-half pointwise inequalities (including non-edge union inequalities), an
+    inductive canonical classification of all 107 non-isomorphic triangle-free 7-vertex
+    graphs, and an exact integer Flag Algebra sum-of-squares certificate of order N = 7
+    using 18 rank-1 squares, verified entirely inside the Lean 4 kernel without floating
+    point, native_decide, or external library dependencies.
+  authors:
+    - "Cristian George Anuta"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Cristian George Anuta"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C35", "05C69", "05C85"]
+
+sources:
+  - title: "More about sparse halves in triangle-free graphs"
+    authors:
+      - "Alexander A. Razborov"
+    id: "https://arxiv.org/abs/2104.09406"
+    type: "article"
+    location: "Sbornik: Mathematics 213 (2022), no. 1, 109–128"
+    relationship: "background"
+    note: >-
+      Razborov (2022) proved an unconditional upper bound of 27/1024 ≈ 0.0263671875
+      using order-8 Flag Algebras. Our formalization proves the strictly sharper
+      unconditional bound 261/10000 = 0.0261 for all finite simple triangle-free graphs
+      using order-7 Flag Algebras (107 canonical graphs, 18 exact integer squares) and
+      symmetric non-edge union inequalities, verified end-to-end in Lean 4.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Erdős Problem #128"
+    contributors:
+      - name: "Thomas Bloom"
+        role: "problem-list maintainer"
+    id: "https://www.erdosproblems.com/128"
+    type: "web post"
+    location: "Problem #128"
+    relationship: "background"
+  - title: "Problems and results in graph theory"
+    authors:
+      - "Paul Erdős"
+      - "Ralph J. Faudree"
+      - "János Pach"
+      - "Joel Spencer"
+    id: "https://doi.org/10.1002/jgt.3190120112"
+    type: "article"
+    location: "Journal of Graph Theory 12 (1988), 115–128"
+    relationship: "background"
+
+status:
+  scope: >-
+    Formally proves the unconditional finite-graph theorem
+    `Erdos128.erdos_128_sparse_half_261_10000`: for every n : Nat and every irreflexive,
+    symmetric, triangle-free adjacency predicate `adj : Fin n -> Fin n -> Bool`, there
+    exists a subset `S : Fin n -> Bool` of exact size `n / 2` (floor(n/2)) whose ordered
+    induced edge count satisfies `10000 * ordEdgesSub adj S <= 522 * n * n`, equivalent
+    to `|E(G[S])| <= (261 / 10000) * n^2`. Does not resolve Erdős's full conjectured
+    threshold `1/50 = 0.02`.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "Erdos128.erdos_128_sparse_half_261_10000"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "Google Antigravity"
+      tool_setup: >-
+        Lean 4 v4.36.0 kernel (`lake build`), Python with CVXPY/Clarabel for SDP
+        search and exact rational (`fractions.Fraction`) certificate rounding and
+        compression, and independent adversarial verification across 507 triangle-free
+        graphs prior to formalization.
+      cost:
+        wall_time: "4 hours"
+        spend_usd: "subscription-based"
+        hardware: "local Windows workstation"
+      prompting_notes: >-
+        Human-directed selection of Erdős Problem #128, formulation of symmetric
+        non-edge union inequalities that eliminate case splits, SDP synthesis and
+        compression to an 18-square exact integer order-7 Flag Algebra certificate,
+        and zero-import Lean 4 formalization verified by the Lean kernel.
+  spend_usd: "subscription-based"
+  notes: >-
+    The entire proof (including the 107-graph triangle-free classification and the
+    18-square order-7 Flag Algebra certificate) is verified inside the Lean 4 v4.36.0
+    kernel with zero external dependencies, zero `sorry`, zero `native_decide`, and
+    only standard Lean axioms `[propext, Quot.sound, Classical.choice]`.
+
+fidelity:
+  divergences: >-
+    To keep the trusted statement surface completely dependency-free (zero Mathlib
+    imports), finite simple graphs are represented directly by `n : Nat` and an
+    irreflexive, symmetric boolean adjacency function `adj : Fin n -> Fin n -> Bool`,
+    vertex subsets by boolean indicators `S : Fin n -> Bool`, subset cardinality by
+    `(List.finRange n).countP (fun v => S v) = n / 2`, and undirected edge count
+    `e(G[S]) <= (261 / 10000) * n^2` via the equivalent exact integer inequality on
+    ordered adjacent pairs `10000 * ordEdgesSub adj S <= 522 * n * n` (since
+    `ordEdgesSub adj S = 2 * |E(G[S])|` for irreflexive symmetric `adj`).
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Cristian George Anuta"
+  notes: >-
+    Independently audited `Challenge.lean` statement surface for exact prose-to-theorem
+    equivalence, cross-checked all pointwise inequalities and Flag Algebra identities on
+    507 weighted triangle-free graphs before formalization, and verified the complete
+    Lean 4 proof with `lake build`, `#print axioms`, and Palomar `lake comparator`
+    (Lean 4 + NanoDa + con-ron).
+
+alignment:
+  namespace: "Erdos128"
+  statements:
+    - source: "Erdős Problem #128 (Sparse Halves), unconditional bound beta <= 261/10000 = 0.0261"
+      lean: "Erdos128.erdos_128_sparse_half_261_10000"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        Unconditional finite-graph proof for all n : Nat via pure-integer concavity
+        rounding, symmetric non-edge union inequalities, inductive 7-vertex triangle-free
+        classification (107 canonical graphs), blow-up Flag Algebras, and an 18-square
+        exact integer SOS certificate.
+
+acknowledgements: "Paul Erdős, Ralph J. Faudree, János Pach, Joel Spencer, Alexander A. Razborov, Thomas Bloom's Erdős Problems database, and the Lean 4 / Palomar Registry community. Author ORCID: https://orcid.org/0009-0005-7733-7079."
